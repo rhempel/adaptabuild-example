@@ -2,5 +2,6 @@
     "recommendations": [
         "ms-vscode.hexeditor",
         "marus25.cortex-debug",
+        "moshfeu.compare-folders",
     ]
 }

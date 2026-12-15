@@ -5,6 +5,8 @@
 # needs to have built.
 # ----------------------------------------------------------------------------
 
+include $(SRC_PATH)/third_party/cmsis_core/adaptabuild_module.mak
+
 ifeq (host,$(MCU))
     # Do nothing - we want the standard library for host builds
 else ifeq (stm32g0xx,$(MCU))
@@ -13,13 +15,16 @@ else ifeq (nRF51822,$(MCU))
 #    LDFLAGS += -L src/third_party/nrfx
 else ifeq (nRF51822,$(MCU))
 #    LDFLAGS += -L src/third_party/nrfx
-else ifeq (pico2040,$(MCU))
-    # Do nothing
+else ifeq (rp2040,$(MCU))
+
+else ifeq (rp2350,$(MCU))
+
 else
 #    CFLAGS += -nostdinc
 #    include $(SRC_PATH)/umm_libc/adaptabuild_module.mak
 #    LIBC_INCPATH = $(umm_libc_PATH)/include
 endif
+
 
 ifeq (foo,$(PRODUCT))
   include $(SRC_PATH)/foo/adaptabuild_module.mak
@@ -28,6 +33,8 @@ else ifeq (blinky,$(PRODUCT))
   include $(SRC_PATH)/third_party/cmrx/adaptabuild_module.mak
   include $(SRC_PATH)/blinky/adaptabuild_module.mak
 
+else ifeq (validate_toolchain,$(PRODUCT))
+  include $(SRC_PATH)/validate_toolchain/adaptabuild_module.mak
 endif
 
 # include $(SRC_PATH)/third_party/umm_malloc/adaptabuild_module.mak

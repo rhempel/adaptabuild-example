@@ -2,27 +2,16 @@
 # Set any of these values to 'x' to turn on that level of
 # logging
 #
-LOG_WARNING ?= x
+LOG_WARNING ?= 
 LOG_NOTICE ?= 
 LOG_INFO ?= 
-LOG_DEBUG ?=
-
-# ----------------------------------------------------------------------------
-# Controls the output of the command line that a rule executes when building
-# a dependency.
-#
-# Set to '@' (default) to disable output
-# Set to blank value to enable output
-#
-# WAIT - DO WE NEED TO DO THIS OR IS IT CLEANER TO USE THE --silent FLAG?
-#
-ECHO_COMMAND ?=
+LOG_DEBUG ?= 
 
 # ROOT_PATH is the path to project relative to the directory that you called
 # this makefile from. The adaptabuild system need to know this so that it can
-# include the files it needs.
+# include the files it needs, and we strip off the trailing / if it exists.
 #
-ROOT_PATH := $(dir $(firstword $(MAKEFILE_LIST)))
+ROOT_PATH := $(patsubst %/,%,$(dir $(firstword $(MAKEFILE_LIST))))
 
 # The adaptabuild path MUST be at the root level - unfortunately there is
 # currently no obvious (to me) way to move this boilerplate into an include file.

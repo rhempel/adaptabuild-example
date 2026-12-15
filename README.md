@@ -66,11 +66,12 @@ my best to answer.
 
 | Board       | st-link | OpenOCD | Segger |
 | ----------- | ------- | ------- | ------ |
-| STM32G031xx |   yes   |         |        |
-| STM32F051R8 |   yes   |         |        |
-| STM32H7A3ZI |   yes   |         |        |
-| STM32L452RE |   yes   |         |        |
-| pico2040    |         |  yes    |        |
+| STM32G031xx |   yes   |  yes    |        |
+| STM32F051R8 |   yes   |  yes    |        |
+| STM32H7A3ZI |   yes   |  yes    |        |
+| STM32L452RE |   yes   |  yes    |        |
+| rp2040      |         |  yes    |        |
+| rp2350      |         |  yes    |        |
 | nRF52832    |         |  yes    |        |
 
 ## Installation Process

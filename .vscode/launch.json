@@ -46,10 +46,6 @@
       "overrideResetCommands": [
         "set $pc=&g_pfnVectors",
       ],
-      "overrideRestartCommands": [
-        "interrupt",
-        "set $pc=&g_pfnVectors",
-      ],
     },
     {
       "name": "Debug validate_toolchain on STM32F0",
@@ -67,10 +63,6 @@
         "set $pc=&g_pfnVectors",
       ],
       "overrideResetCommands": [
-        "set $pc=&g_pfnVectors",
-      ],
-      "overrideRestartCommands": [
-        "interrupt",
         "set $pc=&g_pfnVectors",
       ],
     },
@@ -92,10 +84,6 @@
       "overrideResetCommands": [
           "set $pc=&g_pfnVectors",
       ],
-      "overrideRestartCommands": [
-          "interrupt",
-          "set $pc=&g_pfnVectors",
-      ],
     },
     {
       "name": "Debug validate_toolchain on STM32G4",
@@ -105,7 +93,7 @@
       "type": "cortex-debug",
       "runToEntryPoint": "main",
       "servertype": "external",
-      "gdbTarget": "host.gdb.gateway:3333",
+      "gdbTarget": "C9YSTQ3.gdb.gateway:3333",
       "gdbPath": "/usr/bin/gdb-multiarch",
 //    "showDevDebugOutput": "raw",
     },
@@ -160,10 +148,6 @@
         "interrupt",
         "set $pc=&Reset_Handler",
       ],
-      "overrideRestartCommands": [
-        "interrupt",
-        "load",
-      ],
     },
     {
       "name": "Debug validate_toolchain on MAX32690FTHR",
@@ -179,10 +163,6 @@
       "overrideResetCommands": [
         "interrupt",
         "set $pc=&Reset_Handler",
-      ],
-      "overrideRestartCommands": [
-        "interrupt",
-        "load",
       ],
     },
 
@@ -210,6 +190,34 @@
       "device": "RP2040",
 //      "showDevDebugOutput": "raw",
     },
+
+    {
+      // Uses https://github.com/majbthrd/pico-debug/releases !!! :-)
+      // https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#what-is-on-your-pico
+      // https://github.com/carlosftm/RPi-Pico-Baremetal
+      // https://github.com/trebisky/rp2040/blob/master/boot2/README.md
+      // https://github.com/dwelch67/raspberrypi-pico/blob/main/README.txt
+      // https://gitlab.com/khockuba/cmsis-pi-pico
+      // https://github.com/cinnamondev/cmsis-rp2040
+
+      "numberOfProcessors": 2,
+      "targetProcessor": 1,
+      "name": "Debug validate_toolchain on pico2350",
+      "cwd": "${userHome}/projects/adaptabuild-example",
+      "executable": "build/validate_toolchain/rp2350/waveshare_rp2350_pizero/validate_toolchain/validate_toolchain.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "external",
+      "gdbTarget": "C9YSTQ3.gdb.gateway:3333",
+      "gdbPath": "/usr/bin/gdb-multiarch",
+      "svdFile": "./src/third-party/pico-sdk/src/rp2040/hardware_regs/rp2040.svd",
+      "device": "RP2350",
+//      "showDevDebugOutput": "raw",
+    },
+
+
+
   ],
 }
 
