@@ -22,10 +22,10 @@ PRODUCT_MAIN := $(PRODUCT)/src/main
 #
 BOARD ?= None
 
-validate_toolchain_LIST := STM32G491xx/nucleo_64 \
-                           rp2040/pico \
-                           rp2350/sparkfun_iotredboard_rp2350 \
-                           rp2350/waveshare_rp2350_pizero
+$(PRODUCT)_LIST := STM32G491xx/nucleo_64 \
+                   rp2040/pico \
+                   rp2350/sparkfun_iotredboard_rp2350 \
+                   rp2350/waveshare_rp2350_pizero
  
 ifneq ($(filter $(MCU)/$(BOARD),$($(PRODUCT)_LIST)),)
 else
