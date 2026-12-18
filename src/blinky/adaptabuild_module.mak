@@ -31,7 +31,6 @@ SRC_ASM :=
 SRC_TEST :=
 
 SRC_C += src/main.c
-SRC_C += src/blinky_main.c
 
 SRC_TEST +=
 
@@ -39,6 +38,7 @@ SRC_TEST +=
 # Set up the module level include path
 
 $(MODULE)_INCPATH :=
+$(MODULE)_INCPATH += $(MODULE_PATH)/src
 $(MODULE)_INCPATH += $(PRODUCT)/config/$(MCU)
 $(MODULE)_INCPATH += $(cmrx_PATH)/include
 $(MODULE)_INCPATH += $(cmrx_PATH)/src/os/arch/arm/cmsis
@@ -70,12 +70,26 @@ $(MODULE)_CFLAGS :=
 $(MODULE)_CFLAGS +=
 
 ifeq ($(MCU),pico2040)
-    SRC_C += config/pico2040/quirks/pico-sdk/cmrx_isrs.c
-    SRC_ASM += config/pico2040/quirks/pico-sdk/crt0.S
+#    SRC_C += config/pico2040/quirks/pico-sdk/cmrx_isrs.c
+#    SRC_ASM += config/pico2040/quirks/pico-sdk/crt0.S
 endif
 
-$(MODULE)_INCPATH += $(MCU_INCPATH) 
+$(MODULE)_INCPATH += $(MCU_INCPATH)
+
 $(MODULE)_CDEFS += $(MCU_CDEFS)
+
+# Add any rp2xxx variant specific CDEFS here
+#
+ifeq (rp2040,$(MCU))
+  $(MODULE)_SDK_INCPATH := $(cmrx_INCPATH) $(pico-sdk_INCPATH)
+
+else ifeq (rp2350,$(MCU))
+  $(MODULE)_SDK_INCPATH := $(cmrx_INCPATH) $(pico-sdk_INCPATH)
+
+else
+  $(MODULE)_SDK_INCPATH :=
+
+endif
 
 ifeq (unittest,$(MAKECMDGOALS))
 endif
@@ -100,7 +114,9 @@ endif
 # find our libraries
 #
 pre_executable::
-	$(call log_warning,blinky pre_executable)
-	$(CMRX_GENLINK_CMSIS) --add-application $(BUILD_PATH)/$($(MODULE)_PATH)/$(MODULE).a blinky $(CUSTOM_LINKER_SCRIPT_PATH)
+#	$(call log_warning,blinky pre_executable)
+#	$(CMRX_GENLINK_CMSIS) --add-application $(BUILD_PATH)/$(blinky_service_PATH)/blinky_service.a $(PRODUCT) $(CUSTOM_LINKER_SCRIPT_PATH)
+#	$(CMRX_GENLINK_CMSIS) --add-application $(BUILD_PATH)/$(blinky_off_PATH)/blinky_off.a $(PRODUCT) $(CUSTOM_LINKER_SCRIPT_PATH)
+#	$(CMRX_GENLINK_CMSIS) --add-application $(BUILD_PATH)/$(blinky_on_PATH)/blinky_on.a $(PRODUCT) $(CUSTOM_LINKER_SCRIPT_PATH)
 
 # ----------------------------------------------------------------------------
