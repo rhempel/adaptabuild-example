@@ -1,0 +1,8 @@
+SECTIONS
+{
+  /* Publish FLASH base address as a symbol accessible from C */
+  __cmrx_flash_origin = ORIGIN(FLASH);
+  /* Publish FLASH size as a symbol accessible from C */
+  __cmrx_flash_length = LENGTH(FLASH);
+}
+

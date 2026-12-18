@@ -1,0 +1,28 @@
+SECTIONS
+{
+  /* The program code and other data goes into FLASH */
+  .text :
+  {
+    INCLUDE gen.blinky.text.ld
+
+    /* Compile-time process description block */
+    . = ALIGN(0x4);
+    __applications_start = .;
+    KEEP(*(.applications))
+    __applications_end = .;
+
+    /* Compile-time thread auto-create block */
+    __thread_create_start = .;
+    KEEP(*(.thread_create))
+    __thread_create_end = .;
+
+    /* Compile-time collected syscall descriptions */
+    __syscall_start = .;
+    KEEP(*(.syscall))
+    __syscall_end = .;
+
+    /* RPC interface VTABLEs */
+    INCLUDE gen.blinky.vtable.ld
+
+  } > TEXT_STORE
+}

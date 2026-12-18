@@ -1,0 +1,3 @@
+*(EXCLUDE_FILE(*libgcc.a: *libm.a:) .text*)
+
+__rp2xxx_platform_custom_start = __flash_binary_start;
