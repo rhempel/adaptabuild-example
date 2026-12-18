@@ -179,16 +179,77 @@
       "targetProcessor": 1,
       "name": "Debug validate_toolchain on pico2040",
       "cwd": "${userHome}/projects/adaptabuild-example",
-      "executable": "build/validate_toolchain/pico2040/validate_toolchain/validate_toolchain.elf",
+      "executable": "build/validate_toolchain/rp2040/pico/validate_toolchain/validate_toolchain.elf",
       "request": "launch",
       "type": "cortex-debug",
       "runToEntryPoint": "main",
       "servertype": "external",
-      "gdbTarget": "host.gdb.gateway:3333",
+      "gdbTarget": "C9YSTQ3.gdb.gateway:3333",
       "gdbPath": "/usr/bin/gdb-multiarch",
-      "svdFile": "./src/third-party/pico-sdk/src/rp2040/hardware_regs/rp2040.svd",
+      "svdFile": "./src/third-party/pico-sdk/src/rp2040/hardware_regs/RP2040.svd",
       "device": "RP2040",
-//      "showDevDebugOutput": "raw",
+      "showDevDebugOutput": "raw",
+//       "overrideLaunchCommands": [
+//           "interrupt",
+// //          "set $pc=&_entry_point",
+//       ],
+//       "overrideResetCommands": [
+//           "set $pc=&_entry_point",
+//       ],
+//       "overrideRestartCommands": [
+//           "interrupt",
+// //          "set $pc=&_entry_point",
+//       ],
+    },
+
+    {
+      // Uses https://github.com/majbthrd/pico-debug/releases !!! :-)
+      // https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#what-is-on-your-pico
+      // https://github.com/carlosftm/RPi-Pico-Baremetal
+      // https://github.com/trebisky/rp2040/blob/master/boot2/README.md
+      // https://github.com/dwelch67/raspberrypi-pico/blob/main/README.txt
+      // https://gitlab.com/khockuba/cmsis-pi-pico
+      // https://github.com/cinnamondev/cmsis-rp2040
+
+      "numberOfProcessors": 2,
+      "targetProcessor": 1,
+      "name": "Debug blinky on pico2040",
+      "cwd": "${userHome}/projects/adaptabuild-example",
+      "executable": "build/blinky/rp2040/pico/blinky/blinky.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "external",
+      "gdbTarget": "C9YSTQ3.gdb.gateway:3333",
+      "gdbPath": "/usr/bin/gdb-multiarch",
+      "svdFile": "./src/third-party/pico-sdk/src/rp2040/hardware_regs/RP2040.svd",
+      "device": "RP2040",
+      "showDevDebugOutput": "raw",
+    },
+
+    {
+      // Uses https://github.com/majbthrd/pico-debug/releases !!! :-)
+      // https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html#what-is-on-your-pico
+      // https://github.com/carlosftm/RPi-Pico-Baremetal
+      // https://github.com/trebisky/rp2040/blob/master/boot2/README.md
+      // https://github.com/dwelch67/raspberrypi-pico/blob/main/README.txt
+      // https://gitlab.com/khockuba/cmsis-pi-pico
+      // https://github.com/cinnamondev/cmsis-rp2040
+
+      "numberOfProcessors": 2,
+      "targetProcessor": 1,
+      "name": "Debug blinky on sparkfun_iotredboard_rp2350",
+      "cwd": "${userHome}/projects/adaptabuild-example",
+      "executable": "build/blinky/rp2350/sparkfun_iotredboard_rp2350/blinky/blinky.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "external",
+      "gdbTarget": "C9YSTQ3.gdb.gateway:3333",
+      "gdbPath": "/usr/bin/gdb-multiarch",
+      "svdFile": "./src/third-party/pico-sdk/src/rp2350/hardware_regs/RP2040.svd",
+      "device": "RP2040",
+      "showDevDebugOutput": "raw",
     },
 
     {
@@ -211,7 +272,7 @@
       "servertype": "external",
       "gdbTarget": "C9YSTQ3.gdb.gateway:3333",
       "gdbPath": "/usr/bin/gdb-multiarch",
-      "svdFile": "./src/third-party/pico-sdk/src/rp2040/hardware_regs/rp2040.svd",
+      "svdFile": "./src/third-party/pico-sdk/src/rp2350/hardware_regs/RP2350.svd",
       "device": "RP2350",
 //      "showDevDebugOutput": "raw",
     },

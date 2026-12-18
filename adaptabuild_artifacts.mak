@@ -32,6 +32,9 @@ ifeq (foo,$(PRODUCT))
 else ifeq (blinky,$(PRODUCT))
   include $(SRC_PATH)/third_party/cmrx/adaptabuild_module.mak
   include $(SRC_PATH)/blinky/adaptabuild_module.mak
+  include $(SRC_PATH)/blinky/src/blinky_service/adaptabuild_module.mak
+  include $(SRC_PATH)/blinky/src/blinky_off/adaptabuild_module.mak
+  include $(SRC_PATH)/blinky/src/blinky_on/adaptabuild_module.mak
 
 else ifeq (validate_toolchain,$(PRODUCT))
   include $(SRC_PATH)/validate_toolchain/adaptabuild_module.mak
